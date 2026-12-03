@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Cocon — To-Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #cffabe;
+            --card-bg: #F4F9F4;
+            --main-green: #A3C9A8;
+            --accent-green: #84B59F;
+            --dark-green: #2C4A3E;
+            --border-color: #2C4A3E;
+            --shadow: 4px 4px 0px var(--border-color);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#A3C9A8 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: var(--dark-green);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .layout-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* Bloc 1 : Ajout de tâche */
+        .card-input {
+            background: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0px var(--border-color);
+            padding: 28px;
+        }
+
+        header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            background: #FFFFFF;
+            font-size: 0.95rem;
+            color: var(--dark-green);
+            outline: none;
+            box-shadow: var(--shadow);
+            transition: transform 0.1s ease;
+        }
+
+        input[type="text"]:focus {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--border-color);
+        }
+
+        button.add-btn {
+            background: var(--main-green);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 0 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark-green);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.1s ease;
+        }
+
+        button.add-btn:hover {
+            background: var(--accent-green);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--border-color);
+        }
+
+        button.add-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+
+        /* Bloc 2 : Liste des tâches */
+        .card-list {
+            background: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0px var(--border-color);
+            padding: 24px;
+        }
+
+        .list-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        li {
+            background: #FFFFFF;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 3px 3px 0px var(--border-color);
+            animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .task-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        li.completed .checkbox {
+            background: var(--main-green);
+        }
+
+        li.completed .checkbox::after {
+            content: '✓';
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--dark-green);
+        }
+
+        li.completed span {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: #E07A5F;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            background: #FEEAE6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 12px 0;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout-wrapper">
+        <!-- Bloc Saisie -->
+        <div class="card-input">
+            <header>
+                <h1>My To-do list</h1>
+                <p class="subtitle">Prenez votre temps, une chose après l'autre.</p>
+            </header>
+
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Ajouter une tâche..." maxlength="50">
+                <button class="add-btn" onclick="addTask()">+</button>
+            </div>
+        </div>
+
+        <!-- Bloc Tâches -->
+        <div class="card-list">
+            <div class="list-header">Mes Tâches</div>
+            <ul id="taskList"></ul>
+            <div id="emptyState" class="empty-state">Toutes les tâches sont accomplies ! 🌿</div>
+        </div>
+    </div>
+
+    <script>
+        const taskInput = document.getElementById('taskInput');
+        const taskList = document.getElementById('taskList');
+        const emptyState = document.getElementById('emptyState');
+
+        document.addEventListener('DOMContentLoaded', loadTasks);
+
+        taskInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTask();
+        });
+
+        function addTask() {
+            const text = taskInput.value.trim();
+            if (!text) return;
+
+            createTaskElement(text, false);
+            taskInput.value = '';
+            saveTasks();
+            updateEmptyState();
+        }
+
+        function createTaskElement(text, isCompleted) {
+            const li = document.createElement('li');
+            if (isCompleted) li.classList.add('completed');
+
+            li.innerHTML = `
+                <div class="task-content" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <span>${escapeHTML(text)}</span>
+                </div>
+                <button class="delete-btn" onclick="deleteTask(this)">✕</button>
+            `;
+
+            taskList.appendChild(li);
+        }
+
+        function toggleTask(element) {
+            const li = element.parentElement;
+            li.classList.toggle('completed');
+            saveTasks();
+        }
+
+        function deleteTask(button) {
+            const li = button.parentElement;
+            li.style.transform = 'scale(0.8)';
+            li.style.opacity = '0';
+            setTimeout(() => {
+                li.remove();
+                saveTasks();
+                updateEmptyState();
+            }, 150);
+        }
+
+        function updateEmptyState() {
+            emptyState.style.display = taskList.children.length === 0 ? 'block' : 'none';
+        }
+
+        function saveTasks() {
+            const tasks = [];
+            document.querySelectorAll('#taskList li').forEach(li => {
+                tasks.push({
+                    text: li.querySelector('span').innerText,
+                    completed: li.classList.contains('completed')
+                });
+            });
+            localStorage.setItem('aesthetic_todos', JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            const saved = localStorage.getItem('aesthetic_todos');
+            if (saved) {
+                const tasks = JSON.parse(saved);
+                tasks.forEach(task => createTaskElement(task.text, task.completed));
+            }
+            updateEmptyState();
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>
